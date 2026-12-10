@@ -4,7 +4,7 @@ import serial
 from ultralytics import YOLO
 from control_a import next_angles
 
-UPDATE_INTERVAL = 0.25
+UPDATE_INTERVAL = 0.1
 
 model = YOLO("face_yolo11n.engine", task="detect")
 s = serial.Serial("/dev/ttyUSB0", 38400, timeout=0.5)
