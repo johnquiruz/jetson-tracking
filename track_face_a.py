@@ -7,6 +7,8 @@ from ultralytics import YOLO
 
 from control_a import next_angles
 
+UPDATE_INTERVAL = 0.25        # seconds between corrections; gives the servos time to finish moving
+
 model = YOLO("face_yolo11n.engine", task="detect")
 
 s = serial.Serial("/dev/ttyUSB0", 38400, timeout=0.5)
@@ -28,7 +30,7 @@ while True:
     ok, frame = cap.read()
     result = model.predict(frame, conf=0.4, verbose=False)[0]
     boxes = result.boxes
-    if len(boxes) and time.time() - last >= 0.1:          # update the servos at most 10 times/second
+    if len(boxes) and time.time() - last >= UPDATE_INTERVAL:
         x1, y1, x2, y2 = boxes.xyxy[int(boxes.conf.argmax())].tolist()
         pan, tilt = next_angles(pan, tilt, (x1 + x2) / 2, (y1 + y2) / 2)
         cmd = (round(pan), round(tilt))
