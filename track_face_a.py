@@ -28,7 +28,7 @@ last = 0.0
 
 while True:
     ok, frame = cap.read()
-    result = model.predict(frame, conf=0.4, verbose=False)[0]
+    result = model.predict(frame, conf=0.4, iou=0.4, verbose=False)[0]   # iou=0.4 merges overlapping duplicate boxes
     boxes = result.boxes
     if len(boxes) and time.time() - last >= UPDATE_INTERVAL:
         x1, y1, x2, y2 = boxes.xyxy[int(boxes.conf.argmax())].tolist()
