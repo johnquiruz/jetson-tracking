@@ -2,8 +2,8 @@
 PAN_DEG_PER_PX = 0.0667
 TILT_DEG_PER_PX = 0.0635
 CENTER_X, CENTER_Y = 640, 360
-GAIN = 0.5                    # fraction of the correction applied per update
-DEADBAND_PX = 40              # center box: no movement while the target is within this many pixels of center
+GAIN = 0.4                    # fraction of the correction applied per update
+DEADBAND_PX = 60              # center box: no movement while the target is within this many pixels of center
 PAN_MIN, PAN_MAX = 0, 180
 TILT_MIN, TILT_MAX = 0, 90    # config A: tilt can't go past 90
 
